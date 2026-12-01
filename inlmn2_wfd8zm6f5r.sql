@@ -70,3 +70,52 @@ select count(*) from owner;
 select count(*) from pet;
 
 select count(*) from visit;
+
+-- Del B - Data protection
+-- 4. Add constraints
+
+alter table pet
+modify column name varchar(100) NOT NULL;
+
+describe pet;
+
+alter table owner
+add constraint unique_owner_phone unique (phone);
+
+describe owner;
+
+alter table visit
+add constraint check_visit_fee check (fee >= 0);
+
+show create table visit;
+
+-- 5. Test connections
+-- Test foreign key constraint
+
+Insert into pet (name, species, owner_id)
+values ('TestPet', 'Hund', 999);
+
+-- Test check constraint
+
+Insert into visit (pet_id, visit_date, diagnosis, fee)
+values (1, '2026-05-01', 'Test', -100);
+
+-- 6. Transaction
+
+Start transaction;
+insert into owner (name, phone)
+values ('Johan Nilsson', '070-555 55 55');
+
+set @new_owner_id = last_insert_id();
+
+update pet
+set owner_id = @new_owner_id
+where pet_id = 1;
+
+commit;
+
+select pet.name as pet_name,
+       owner.name as owner_name
+from pet
+join owner on pet.owner_id = owner.owner_id
+where pet.pet_id = 1;

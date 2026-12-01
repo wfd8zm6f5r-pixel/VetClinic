@@ -22,3 +22,36 @@ The SELECT COUNT(*) results were:
 - visit: 6 rows
 
 All SQL queries are included in the SQL file.
+
+## Del B - Data integrity
+
+### 4. Constraints
+- NOT NULL on pet.name.
+- UNIQUE on owner.phone.
+- CHECK on visit.fee to prevent negative fees.
+
+### 5. Testing constraints
+#### Foreign key constraint
+Attempted to insert a pet with a non-existing owner id (999)
+Error message:
+`[23000] [1452]` cannot add or update a child row:
+a foreign key constraint fails.
+
+The database rejected the insertion because the reference deos not exist.
+
+### CHECK constraint
+Attempted to insert a visit with a negative fee (-100)
+Error message:
+`[HY000] [3819]` check constraint
+'check_visit_fee' is violated.
+
+The database rejected the insertion because the fee must be greater than or equal to zero.
+
+Both constraints worked as expected.
+
+### 6. Transaction
+
+A transaction was used to insert a new owner, Johan Nilsson, and transfer Rex to the new owner.
+LAST_INSERT_ID() was used to retrieve the ID of the newly inserted owner.
+The transaction wsa completed using COMMIT.
+The result was verified using a SELECT query with a JOIN between the pet and owner tables.

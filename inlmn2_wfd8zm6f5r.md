@@ -28,7 +28,7 @@ All SQL queries are included in the SQL file.
 ### 4. Constraints
 - NOT NULL on pet.name.
 - UNIQUE on owner.phone.
-- CHECK on visit.fee to prevent negative fees.
+- CHECK on visit. fee to prevent negative fees.
 
 ### 5. Testing constraints
 #### Foreign key constraint
@@ -65,3 +65,25 @@ The JdbcPetLister class connects to the MySQL database and retrieves all pets us
 The implementation uses PreparedStatement and try-with-resources to manage database resources.
 The database username and password are read from environment variables instead of being hardcoded.
 The program successfully retrieved all five pets and displayed their ID, name, species and owner ID.
+
+### Listing pets using JPA/Hibernate
+
+The JpaPetLister class uses the pet entity to retrieve all pets from the database.
+The JPQL query is:
+`SELECT p FROM Pet p`
+
+Hibernate generated the following SQL query:
+`Select 
+p1_0.pet_id,
+p1_0.name,
+p1_0.owner_id,
+p1_0.species
+from pet p1_0`
+
+### Comparison between JPA and JDBC
+
+With JDBC, the SQL query is written manually and the results are retrieved using a ResultSet.
+With JPA, Hibernate generates the SQL query automatically and maps the results to pet objects.
+Hibernate selects the mapped columns explicitly and uses table alias instead of SELECT*.
+
+Both implementations successfully retrieved same five pets.

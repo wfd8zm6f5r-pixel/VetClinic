@@ -55,3 +55,13 @@ A transaction was used to insert a new owner, Johan Nilsson, and transfer Rex to
 LAST_INSERT_ID() was used to retrieve the ID of the newly inserted owner.
 The transaction wsa completed using COMMIT.
 The result was verified using a SELECT query with a JOIN between the pet and owner tables.
+
+## Del C - Java and Database
+
+### 7. Listing pets using JDBC
+
+The JdbcPetLister class connects to the MySQL database and retrieves all pets using the following SQL query:
+`SELECT * FROM pet;`
+The implementation uses PreparedStatement and try-with-resources to manage database resources.
+The database username and password are read from environment variables instead of being hardcoded.
+The program successfully retrieved all five pets and displayed their ID, name, species and owner ID.

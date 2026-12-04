@@ -29,6 +29,40 @@ public class JdbcPetLister {
         } catch (SQLException e) {
             System.out.println(e.getMessage());
         }
+        System.out.println("\nSearching for Sigrid:");
+        findPetsByName("Sigrid");
+
+       System.out.println("\nTesting SQL injection:");
+        findPetsByName(" ' OR '1'='1");
+    }
+
+    public static void findPetsByName(String name) {
+
+        String sql = "SELECT * FROM pet WHERE name = ?";
+
+        try (Connection connection =
+                     DriverManager.getConnection(URL, USER, PASSWORD);
+             PreparedStatement statement =
+                     connection.prepareStatement(sql)) {
+
+            statement.setString(1, name);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+
+                while (resultSet.next()) {
+                    int id = resultSet.getInt("pet_id");
+                    String petName = resultSet.getString("name");
+                    String species = resultSet.getString("species");
+                    int ownerId = resultSet.getInt("owner_id");
+
+                    System.out.println(id + " | " + petName + " | "
+                            + species + " | " + ownerId);
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
     }
    }
 

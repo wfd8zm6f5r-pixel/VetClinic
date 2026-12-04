@@ -87,3 +87,14 @@ With JPA, Hibernate generates the SQL query automatically and maps the results t
 Hibernate selects the mapped columns explicitly and uses table alias instead of SELECT*.
 
 Both implementations successfully retrieved same five pets.
+
+### 8. Finding pets by name using JDBC
+
+The findPetsByName(String name) method searches for pets using the following SQL query:
+`SELECT * FROM pet WHERE name = ?;`
+
+The method uses PreparedStatement and setString() instead of string concatenation to prevent SQL injectio.
+Try-with-resources is used to automatically close database resources.
+
+The method was tested by searching for Sigrid, which returned the correct pet. An SQL injection attempt was also tested and returned no results because the input was treated as a parameter rather than SQL code.
+Both tests worked as expected.
